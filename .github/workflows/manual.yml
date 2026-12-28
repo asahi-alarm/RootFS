@@ -14,12 +14,17 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
         run: |
-          set -x
+          set -x -o pipefail
           sudo apt update -y
           sudo apt dist-upgrade -y
           sudo apt install -y apt-file python3-git python3-requests qemu-utils pigz guestfs-tools cloud-image-utils erofs-utils linux-image-kvm xz-utils
 
-          sudo ./build_image.py -m 16G -no-repack-tar -no-repack-squashfs Configs/Arch.json cache_dir rootfs_dir
+          sudo python3 -u ./build_image.py -m 16G -no-repack-tar -no-repack-squashfs Configs/Arch.json cache_dir rootfs_dir 2>&1 | tee build.log
+          # Commands in the VM can fail without failing the build, so don't upload an incomplete image
+          if ! grep -q "RootFS package check: OK" build.log; then
+            grep -A2 "RootFS package check: FAILED" build.log || echo "The package check didn't run"
+            exit 1
+          fi
           sudo mv rootfs_dir/ArchLinux.ero rootfs_dir/default.erofs
           sudo xz rootfs_dir/default.erofs
           sudo chmod 644 rootfs_dir/default.erofs.xz

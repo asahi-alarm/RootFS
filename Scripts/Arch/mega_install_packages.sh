@@ -1,4 +1,6 @@
 #!/bin/sh
+# install_aur_packages.sh checks this list at the end
+echo "$@" > /root/Requested_Packages
 for i in $@
 do
   if [ -z "$(pacman -Ss ^$i\$ 2>/dev/null)" ]; then

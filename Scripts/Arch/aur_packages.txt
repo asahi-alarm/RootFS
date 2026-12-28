@@ -1,0 +1,41 @@
+# AUR packages for the Arch image: name and the AUR commit to build.
+# Built in this order, so a package comes after the ones it depends on.
+#
+# The commits are pinned because anybody can take over an orphaned AUR package.
+# Read the changes before you update one:
+#   https://aur.archlinux.org/cgit/aur.git/log/?h=<name>
+
+gtk2 19829b43450b1a7e838896f9b2dd391a227eabd1
+lib32-gtk2 d0e024d82bf50e24a3070e93b840d3f566995fb3
+libtiff4 bdbeba39ecff82833808702898effc3e674bdd16
+lib32-libtiff4 a45616ccc126bfbb3e6821e54e603642b896c3c9
+openssl-1.1 82ea54dc606287b460709ef7c9b7c967b6cf6ca4
+lib32-openssl-1.1 c41f656755edddd44344d79b58e427ebed6a4d25
+libldap24 c2fdeceba812ad32c954b47eeb2410aaa23df63e
+
+# 32-bit packages that Arch dropped from multilib in 2026
+lib32-lz4 8794d8371aa466278582fea88108afff796e41aa
+lib32-libarchive 14e5dc865dad9440c671215acc3e3bc21485f637
+lib32-libtirpc 6f077041d859a56ad6ae40d5514141ca1f628021
+lib32-libnsl 1bbea3d26c9734177a5fde8303f66bded0d436f8
+lib32-audit 978e15bcad1b54d5ba27e91bb5fdffd9b07e2851
+lib32-pam 0a00fbe017b6ad7d221a6a6b822dfc1964902cb2
+lib32-libcap e3c985c2cdf20f1124c9f036ae7a1aad37cd1112
+lib32-cdparanoia 69346c82a08cfafdd4a93e57b1692f82f5c05aed
+lib32-duktape b4922fbf1733c9440faf636cc97e52a3f145139c
+lib32-libvdpau 715fc6dc01398b3324ee3cc43f8ff922a25e3387
+lib32-libxslt 7f81e1bd6fdb30a13be09f2163920e046fb94362
+lib32-speex aeda7a0fb82c1fd839de3d19d87bfef687c625b4
+lib32-xcb-util 40047bd17c44fe783fb27e436605355df81c730b
+lib32-sdl2-compat 405aa87271279afc804c5ff9008a5e74352ee78b
+lib32-sdl12-compat 90b185b9f12e499fd4a9d88a50b5f51da495d777
+lib32-libwebp d028593984999def11e463dc8416e0a0c1d11065
+lib32-sdl2_image 3fd3b0de3cb58403f609a57f3d0473f309f00276
+lib32-sdl2_ttf c5a741e9fbd1cbdb80e98c561d0de407c9285ee6
+lib32-portaudio f63250b99dbe339d300f28bd5b289d9c3e75b5d3
+lib32-openal d01da21c5cc694e69938f2bf356ac5840e8bb912
+lib32-ladspa c63f5321ea791e434231f58b7b40100d4c9f2601
+lib32-fluidsynth 175949955584139422a4905718f6d2224e419c2a
+lib32-libmodplug bdd75a6edf85e06aace56a00e4382c9d46715cbd
+lib32-mpg123 995da7c129828966c63011e6b67aa067a4d621ad
+lib32-sdl2_mixer 4ec349ac63ec4328b68b983d69a82526274f8db3
