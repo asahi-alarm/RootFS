@@ -60,41 +60,45 @@ cd install; tar -czf ../mesa_21_1_x86.tar.gz *; cd ..
 
 
 # 2m52s
-time ../build_image.py ../Configs/Ubuntu_22_04.json /mnt/Work/Projects/work/FEX-rootfs/Cache/ /mnt/Work/Projects/work/FEX-rootfs/RootFS_Ubuntu_22_04/
-time ../build_image.py ../Configs/Ubuntu_22_04_Minimal.json /mnt/Work/Projects/work/FEX-rootfs/Cache/ /mnt/Work/Projects/work/FEX-rootfs/RootFS_Ubuntu_22_04_Minimal/
-time ../build_image.py ../Configs/Ubuntu_23_10.json /mnt/Work/Projects/work/FEX-rootfs/Cache/ /mnt/Work/Projects/work/FEX-rootfs/RootFS_Ubuntu_23_10/
-time ../build_image.py ../Configs/Ubuntu_24_04.json /mnt/Work/Projects/work/FEX-rootfs/Cache/ /mnt/Work/Projects/work/FEX-rootfs/RootFS_Ubuntu_24_04/
-time ../build_image.py ../Configs/Arch.json /mnt/Work/Projects/work/FEX-rootfs/Cache_Arch/ /mnt/Work/Projects/work/FEX-rootfs/RootFS_Arch/
-time ../build_image.py ../Configs/Fedora_43.json /mnt/Work/Projects/work/FEX-rootfs/Cache_Fedora_43/ /mnt/Work/Projects/work/FEX-rootfs/RootFS_Fedora_43/
+time ../build_image.py ../Configs/Ubuntu_22_04.json $(readlink -f ../Cache/Ubuntu/) $(readlink -f ../FEX-rootfs/RootFS_Ubuntu_22_04/)
+time ../build_image.py ../Configs/Ubuntu_22_04_Minimal.json $(readlink -f ../Cache/Ubuntu/) $(readlink -f ../FEX-rootfs/RootFS_Ubuntu_22_04_Minimal/)
+time ../build_image.py ../Configs/Ubuntu_23_10.json $(readlink -f ../Cache/Ubuntu/) $(readlink -f ../FEX-rootfs/RootFS_Ubuntu_23_10/)
+time ../build_image.py ../Configs/Ubuntu_24_04.json $(readlink -f ../Cache/Ubuntu/) $(readlink -f ../FEX-rootfs/RootFS_Ubuntu_24_04/)
+time ../build_image.py ../Configs/Ubuntu_26_04.json $(readlink -f ../Cache/Ubuntu/) $(readlink -f ../FEX-rootfs/RootFS_Ubuntu_26_04/)
+time ../build_image.py ../Configs/Arch.json $(readlink -f ../Cache/Arch/) $(readlink -f ../FEX-rootfs/RootFS_Arch/)
+time ../build_image.py ../Configs/Fedora_44.json $(readlink -f ../Cache/Fedora_44/) $(readlink -f ../FEX-rootfs/RootFS_Fedora_44/)
 
 
 # Upload to CDN
 # WebGUI atm
 
 # Hashes
-FEXRootFSFetcher /mnt/Work/Projects/work/FEX-rootfs/RootFS_Ubuntu_22_04/Ubuntu_22_04.sqsh
-FEXRootFSFetcher /mnt/Work/Projects/work/FEX-rootfs/RootFS_Ubuntu_22_04/Ubuntu_22_04.ero
+FEXRootFSFetcher ../FEX-rootfs/RootFS_Ubuntu_22_04/Ubuntu_22_04.sqsh
+FEXRootFSFetcher ../FEX-rootfs/RootFS_Ubuntu_22_04/Ubuntu_22_04.ero
 
-FEXRootFSFetcher /mnt/Work/Projects/work/FEX-rootfs/RootFS_Ubuntu_22_04_Minimal/Ubuntu_22_04_Minimal.sqsh
-FEXRootFSFetcher /mnt/Work/Projects/work/FEX-rootfs/RootFS_Ubuntu_22_04_Minimal/Ubuntu_22_04_Minimal.ero
+FEXRootFSFetcher ../FEX-rootfs/RootFS_Ubuntu_22_04_Minimal/Ubuntu_22_04_Minimal.sqsh
+FEXRootFSFetcher ../FEX-rootfs/RootFS_Ubuntu_22_04_Minimal/Ubuntu_22_04_Minimal.ero
 
-FEXRootFSFetcher /mnt/Work/Projects/work/FEX-rootfs/RootFS_Ubuntu_23_10/Ubuntu_23_10.sqsh
-FEXRootFSFetcher /mnt/Work/Projects/work/FEX-rootfs/RootFS_Ubuntu_23_10/Ubuntu_23_10.ero
+FEXRootFSFetcher ../FEX-rootfs/RootFS_Ubuntu_23_10/Ubuntu_23_10.sqsh
+FEXRootFSFetcher ../FEX-rootfs/RootFS_Ubuntu_23_10/Ubuntu_23_10.ero
 
-FEXRootFSFetcher /mnt/Work/Projects/work/FEX-rootfs/RootFS_Ubuntu_24_04/Ubuntu_24_04.sqsh
-FEXRootFSFetcher /mnt/Work/Projects/work/FEX-rootfs/RootFS_Ubuntu_24_04/Ubuntu_24_04.ero
+FEXRootFSFetcher ../FEX-rootfs/RootFS_Ubuntu_24_04/Ubuntu_24_04.sqsh
+FEXRootFSFetcher ../FEX-rootfs/RootFS_Ubuntu_24_04/Ubuntu_24_04.ero
 
-FEXRootFSFetcher /mnt/Work/Projects/work/FEX-rootfs/RootFS_Arch/ArchLinux.sqsh
-FEXRootFSFetcher /mnt/Work/Projects/work/FEX-rootfs/RootFS_Arch/ArchLinux.ero
+FEXRootFSFetcher ../FEX-rootfs/RootFS_Ubuntu_26_04/Ubuntu_26_04.sqsh
+FEXRootFSFetcher ../FEX-rootfs/RootFS_Ubuntu_26_04/Ubuntu_26_04.ero
 
-FEXRootFSFetcher /mnt/Work/Projects/work/FEX-rootfs/RootFS_Fedora_38/Fedora_38.sqsh
-FEXRootFSFetcher /mnt/Work/Projects/work/FEX-rootfs/RootFS_Fedora_38/Fedora_38.ero
+FEXRootFSFetcher ../FEX-rootfs/RootFS_Arch/ArchLinux.sqsh
+FEXRootFSFetcher ../FEX-rootfs/RootFS_Arch/ArchLinux.ero
 
-FEXRootFSFetcher /mnt/Work/Projects/work/FEX-rootfs/RootFS_Fedora_40/Fedora_40.sqsh
-FEXRootFSFetcher /mnt/Work/Projects/work/FEX-rootfs/RootFS_Fedora_40/Fedora_40.ero
+FEXRootFSFetcher ../FEX-rootfs/RootFS_Fedora_38/Fedora_38.sqsh
+FEXRootFSFetcher ../FEX-rootfs/RootFS_Fedora_38/Fedora_38.ero
 
-FEXRootFSFetcher /mnt/Work/Projects/work/FEX-rootfs/RootFS_Fedora_43/Fedora_43.sqsh
-FEXRootFSFetcher /mnt/Work/Projects/work/FEX-rootfs/RootFS_Fedora_43/Fedora_43.ero
+FEXRootFSFetcher ../FEX-rootfs/RootFS_Fedora_40/Fedora_40.sqsh
+FEXRootFSFetcher ../FEX-rootfs/RootFS_Fedora_40/Fedora_40.ero
+
+FEXRootFSFetcher ../FEX-rootfs/RootFS_Fedora_44/Fedora_44.sqsh
+FEXRootFSFetcher ../FEX-rootfs/RootFS_Fedora_44/Fedora_44.ero
 
 # Modify RootFS_links.txt and upload to CDN
 # WebGUI atm
