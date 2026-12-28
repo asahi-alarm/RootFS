@@ -10,9 +10,11 @@ jobs:
         uses: actions/checkout@v6
         with:
           ref: "asahi-alarm"
-      - name: build rootfs
+      - name: Check that the token still works
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
+        run: gh release view rootfs --repo asahi-alarm/asahi-alarm
+      - name: build rootfs
         run: |
           set -x -o pipefail
           sudo apt update -y
@@ -28,7 +30,27 @@ jobs:
           sudo mv rootfs_dir/ArchLinux.ero rootfs_dir/default.erofs
           sudo xz rootfs_dir/default.erofs
           sudo chmod 644 rootfs_dir/default.erofs.xz
-          gh release upload rootfs --repo asahi-alarm/asahi-alarm --clobber rootfs_dir/default.erofs.xz
+          sha256sum rootfs_dir/default.erofs.xz
+      - name: Keep the image, so a failed upload can be retried without a new build
+        uses: actions/upload-artifact@v7
+        with:
+          name: rootfs
+          path: rootfs_dir/default.erofs.xz
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+  publish:
+    name: publish fex rootfs
+    needs: compile
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: rootfs
+      - name: Upload to the rootfs release
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+        run: gh release upload rootfs --repo asahi-alarm/asahi-alarm --clobber default.erofs.xz
       - name: Trigger fex-emu-rootfs-arch rebuild
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
