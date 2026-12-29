@@ -3,7 +3,8 @@
 echo "$@" > /root/Requested_Packages
 for i in $@
 do
-  if [ -z "$(pacman -Ss ^$i\$ 2>/dev/null)" ]; then
+  # -Ss takes a regular expression, so escape names like libstdc++
+  if [ -z "$(pacman -Ss "^$(echo "$i" | sed 's/+/\\+/g')\$" 2>/dev/null)" ]; then
     echo " > Package $i not available on repo."
     echo "Package Not Found: $i" >> /Unknown_Packages
   else
